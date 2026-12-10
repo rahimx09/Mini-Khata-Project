@@ -135,6 +135,27 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function addPayment(phone, amount, date) {
+    if (!hasCustomer(phone)) {
+      return { ok: false, error: "Customer was not found." };
+    }
+
+    if (!Number.isInteger(amount) || amount <= 0) {
+      return { ok: false, error: "Payment amount must be a whole number greater than 0." };
+    }
+
+    if (!isValidDateFormat(date)) {
+      return { ok: false, error: "Date must use the YYYY-MM-DD format." };
+    }
+
+    if (amount > getBalance(phone)) {
+      return { ok: false, error: "Payment cannot be greater than the current balance." };
+    }
+
+    payments.push({ phone: phone, amount: amount, date: date });
+    return { ok: true };
+  }
+
   function getBalance(phone) {
     var totalUdhaar = udhaar.reduce(function (total, transaction) {
       return transaction.phone === phone ? total + transaction.amount : total;
@@ -175,6 +196,7 @@ function createKhata(savedData) {
   return {
     addCustomer: addCustomer,
     addUdhaar: addUdhaar,
+    addPayment: addPayment,
     getBalance: getBalance,
     getData: getData
   };
