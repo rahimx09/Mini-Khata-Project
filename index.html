@@ -245,13 +245,40 @@
       cursor: not-allowed;
     }
 
+    .ledger-action,
+    .ledger-close {
+      padding: 8px 11px;
+      border: 1px solid #cfe0d5;
+      border-radius: 7px;
+      color: #176b51;
+      background: #f5faf6;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .ledger-action:hover,
+    .ledger-close:hover {
+      background: #eaf5ee;
+    }
+
+    .ledger-action:focus-visible,
+    .ledger-close:focus-visible {
+      outline: 3px solid #8cc8aa;
+      outline-offset: 2px;
+    }
+
     .ledger-card {
       overflow: hidden;
     }
 
+    .ledger-detail {
+      margin-top: 17px;
+    }
+
     .ledger-heading {
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 15px;
       padding: 21px 23px 17px;
@@ -267,6 +294,11 @@
       margin: 5px 0 0;
       color: #73827a;
       font-size: 12px;
+    }
+
+    .ledger-heading p.ledger-current-balance {
+      color: #176b51;
+      font-weight: 750;
     }
 
     .table-wrap {
@@ -477,9 +509,34 @@
               <th scope="col">Phone</th>
               <th scope="col">Limit</th>
               <th scope="col">Balance</th>
+              <th scope="col">Ledger</th>
             </tr>
           </thead>
           <tbody id="customer-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card ledger-card ledger-detail" id="customer-ledger-detail" aria-labelledby="customer-ledger-title" hidden>
+      <div class="ledger-heading">
+        <div>
+          <h2 id="customer-ledger-title">Customer ledger</h2>
+          <p id="customer-ledger-identity"></p>
+          <p id="customer-ledger-balance" class="ledger-current-balance"></p>
+        </div>
+        <button id="close-ledger" class="ledger-close" type="button">Close</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Particulars</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Balance</th>
+            </tr>
+          </thead>
+          <tbody id="customer-ledger-list"></tbody>
         </table>
       </div>
     </section>

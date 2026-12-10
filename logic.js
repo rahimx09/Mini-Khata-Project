@@ -167,6 +167,53 @@ function createKhata(savedData) {
     return totalUdhaar - totalPayments;
   }
 
+  function getLedger(phone) {
+    var entries = [];
+    udhaar.forEach(function (transaction, index) {
+      if (transaction.phone === phone) {
+        entries.push({
+          date: transaction.date,
+          particulars: "Udhaar",
+          amount: transaction.amount,
+          typeOrder: 0,
+          sourceOrder: index
+        });
+      }
+    });
+    payments.forEach(function (transaction, index) {
+      if (transaction.phone === phone) {
+        entries.push({
+          date: transaction.date,
+          particulars: "Payment",
+          amount: transaction.amount,
+          typeOrder: 1,
+          sourceOrder: index
+        });
+      }
+    });
+
+    entries.sort(function (first, second) {
+      if (first.date !== second.date) {
+        return first.date < second.date ? -1 : 1;
+      }
+      if (first.typeOrder !== second.typeOrder) {
+        return first.typeOrder - second.typeOrder;
+      }
+      return first.sourceOrder - second.sourceOrder;
+    });
+
+    var balance = 0;
+    return entries.map(function (entry) {
+      balance += entry.particulars === "Udhaar" ? entry.amount : -entry.amount;
+      return {
+        date: entry.date,
+        particulars: entry.particulars,
+        amount: entry.amount,
+        balance: balance
+      };
+    });
+  }
+
   function getData() {
     return {
       customers: customers.map(function (customer) {
@@ -198,6 +245,7 @@ function createKhata(savedData) {
     addUdhaar: addUdhaar,
     addPayment: addPayment,
     getBalance: getBalance,
+    getLedger: getLedger,
     getData: getData
   };
 }
