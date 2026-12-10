@@ -30,6 +30,8 @@ Each of the three add functions returns `{ ok: true }` when accepted or `{ ok: f
 ## Data and behavior constraints
 - Amounts and limits are whole rupees; the client brief is authoritative for allowed values and transaction behavior.
 - Keep each customer's balance independent. Associate transactions with the appropriate customer and preserve their supplied dates.
+- `getData()` returns a plain object with `customers`, `udhaar`, and `payments` arrays. Customer records contain `{ name, phone, limit }`; transaction records contain `{ phone, amount, date }`.
+- `createKhata(savedData)` restores those collections. A missing collection is treated as empty to support data saved before that feature was implemented.
 - `getData()` must provide the information needed for the UI to restore customer and transaction state. The UI owns serialization and browser storage.
 - Do not add unspecified phone-number normalization, date restrictions, or other business rules. Ask for clarification if implementation requires a decision not covered by the brief or feature documents.
 

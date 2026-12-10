@@ -1,3 +1,7 @@
+function isValidDateFormat(date) {
+  return typeof date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(date);
+}
+
 function createKhata(savedData) {
   if (savedData === undefined) {
     savedData = {};
@@ -42,6 +46,42 @@ function createKhata(savedData) {
     savedPhones.push(customer.phone);
   });
 
+  function hasCustomer(phone) {
+    return customers.some(function (customer) {
+      return customer.phone === phone;
+    });
+  }
+
+  function loadTransactions(collectionName) {
+    var savedTransactions = savedData[collectionName] === undefined ? [] : savedData[collectionName];
+    if (!Array.isArray(savedTransactions)) {
+      throw new TypeError("Saved " + collectionName + " must be an array.");
+    }
+
+    return savedTransactions.map(function (transaction) {
+      if (
+        transaction === null ||
+        typeof transaction !== "object" ||
+        Array.isArray(transaction) ||
+        !hasCustomer(transaction.phone) ||
+        !Number.isInteger(transaction.amount) ||
+        transaction.amount <= 0 ||
+        !isValidDateFormat(transaction.date)
+      ) {
+        throw new TypeError("Saved " + collectionName + " transaction is invalid.");
+      }
+
+      return {
+        phone: transaction.phone,
+        amount: transaction.amount,
+        date: transaction.date
+      };
+    });
+  }
+
+  var udhaar = loadTransactions("udhaar");
+  var payments = loadTransactions("payments");
+
   function addCustomer(customerData) {
     if (customerData === null || typeof customerData !== "object" || Array.isArray(customerData)) {
       return { ok: false, error: "Customer details are required." };
@@ -71,8 +111,39 @@ function createKhata(savedData) {
     return { ok: true };
   }
 
+  function addUdhaar(phone, amount, date) {
+    if (!hasCustomer(phone)) {
+      return { ok: false, error: "Customer was not found." };
+    }
+
+    if (!Number.isInteger(amount) || amount <= 0) {
+      return { ok: false, error: "Udhaar amount must be a whole number greater than 0." };
+    }
+
+    if (!isValidDateFormat(date)) {
+      return { ok: false, error: "Date must use the YYYY-MM-DD format." };
+    }
+
+    var customer = customers.filter(function (item) {
+      return item.phone === phone;
+    })[0];
+    if (getBalance(phone) + amount > customer.limit) {
+      return { ok: false, error: "Udhaar would exceed this customer's limit." };
+    }
+
+    udhaar.push({ phone: phone, amount: amount, date: date });
+    return { ok: true };
+  }
+
   function getBalance(phone) {
-    return 0;
+    var totalUdhaar = udhaar.reduce(function (total, transaction) {
+      return transaction.phone === phone ? total + transaction.amount : total;
+    }, 0);
+    var totalPayments = payments.reduce(function (total, transaction) {
+      return transaction.phone === phone ? total + transaction.amount : total;
+    }, 0);
+
+    return totalUdhaar - totalPayments;
   }
 
   function getData() {
@@ -83,12 +154,27 @@ function createKhata(savedData) {
           phone: customer.phone,
           limit: customer.limit
         };
+      }),
+      udhaar: udhaar.map(function (transaction) {
+        return {
+          phone: transaction.phone,
+          amount: transaction.amount,
+          date: transaction.date
+        };
+      }),
+      payments: payments.map(function (transaction) {
+        return {
+          phone: transaction.phone,
+          amount: transaction.amount,
+          date: transaction.date
+        };
       })
     };
   }
 
   return {
     addCustomer: addCustomer,
+    addUdhaar: addUdhaar,
     getBalance: getBalance,
     getData: getData
   };

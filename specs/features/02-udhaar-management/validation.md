@@ -14,7 +14,7 @@ If the test harness cannot run an individual test, defer running the protected s
 
 ## Focused logic checks
 1. Record a valid udhaar for a known customer. Confirm success, the supplied date in `getData()`, and the correct balance increase.
-2. Try zero, negative, fractional, and unknown-customer udhaar. Confirm a clear refusal and unchanged data before and after each refusal.
+2. Try zero, negative, fractional, and unknown-customer udhaar, plus a date that does not use `YYYY-MM-DD`. Confirm a clear refusal and unchanged data before and after each refusal.
 3. Bring the balance exactly to the limit and confirm acceptance; then try one rupee beyond the limit and confirm refusal with no change.
 4. Record udhaar for one of two customers and confirm the other customer's balance is unchanged.
 

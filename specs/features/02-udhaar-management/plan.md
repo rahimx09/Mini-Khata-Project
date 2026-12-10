@@ -10,7 +10,7 @@
 - `tests.js`: use existing protected checks T1, T4, T5, T6, and T8; do not edit the given tests.
 
 ## Implementation steps
-1. Use the customer collection and transaction representation established by customer management.
+1. Use the canonical saved-data shape from [tech.md](../../tech.md): `customers`, `udhaar`, and `payments` arrays; transaction records contain the customer phone, amount, and date.
 2. Validate that the customer exists and the amount is a positive whole number before mutation.
 3. Calculate the customer's current balance and resulting balance using only that customer's accepted transactions.
 4. Accept when the resulting balance is equal to or below the customer's limit; refuse when it is above the limit.
