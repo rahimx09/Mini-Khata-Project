@@ -23,15 +23,19 @@ Load scripts with normal script tags, not `type="module"`. Load `logic.js` befor
 - `addUdhaar(phone, amount, date)` records udhaar. Dates use the `YYYY-MM-DD` form, for example `2026-12-09`.
 - `addPayment(phone, amount, date)` records a payment in the same date form.
 - `getBalance(phone)` returns that customer's balance as a number.
+- `getLedger(phone)` returns that customer's derived ledger entries; it does not mutate or persist data.
 - `getData()` returns the state required to save and restore customers and transactions.
 
 Each of the three add functions returns `{ ok: true }` when accepted or `{ ok: false, error: "clear message" }` when refused. Validate and enforce all business rules in `logic.js`; the UI must present refusal messages and must not persist a refused change.
+
+`getLedger(phone)` returns an array of `{ date, particulars, amount, balance }` entries. `particulars` is `"Udhaar"` or `"Payment"`; `amount` is the positive transaction amount; `balance` is the outstanding balance after that entry. Return entries oldest-date-first. For entries on the same date, list udhaar before payments and preserve the existing order within each transaction type. Return an empty array when the customer has no entries.
 
 ## Data and behavior constraints
 - Amounts and limits are whole rupees; the client brief is authoritative for allowed values and transaction behavior.
 - Keep each customer's balance independent. Associate transactions with the appropriate customer and preserve their supplied dates.
 - `getData()` returns a plain object with `customers`, `udhaar`, and `payments` arrays. Customer records contain `{ name, phone, limit }`; transaction records contain `{ phone, amount, date }`.
 - `createKhata(savedData)` restores those collections. A missing collection is treated as empty to support data saved before that feature was implemented.
+- Customer ledger entries are calculated from the existing `udhaar` and `payments` arrays. Do not store a second copy of ledger rows.
 - `getData()` must provide the information needed for the UI to restore customer and transaction state. The UI owns serialization and browser storage.
 - Do not add unspecified phone-number normalization, date restrictions, or other business rules. Ask for clarification if implementation requires a decision not covered by the brief or feature documents.
 

@@ -9,6 +9,7 @@ Implement one focused task at a time. For each task, read its feature documents,
 | 1 | Customer management | [spec](./features/01-customer-management/spec.md) | [requirements](./features/01-customer-management/requirements.md) | [plan](./features/01-customer-management/plan.md) | [validation](./features/01-customer-management/validation.md) |
 | 2 | Udhaar management | [spec](./features/02-udhaar-management/spec.md) | [requirements](./features/02-udhaar-management/requirements.md) | [plan](./features/02-udhaar-management/plan.md) | [validation](./features/02-udhaar-management/validation.md) |
 | 3 | Payment management | [spec](./features/03-payment-management/spec.md) | [requirements](./features/03-payment-management/requirements.md) | [plan](./features/03-payment-management/plan.md) | [validation](./features/03-payment-management/validation.md) |
+| 4 | Customer ledger | [spec](./features/04-customer-ledger/spec.md) | [requirements](./features/04-customer-ledger/requirements.md) | [plan](./features/04-customer-ledger/plan.md) | [validation](./features/04-customer-ledger/validation.md) |
 
 Each feature's `spec.md`, `requirements.md`, `plan.md`, and `validation.md` must be complete and consistent before application code for that feature is written. These feature documents are the detailed contracts; this roadmap defines implementation order and cross-feature integration.
 
@@ -73,11 +74,25 @@ Each feature's `spec.md`, `requirements.md`, `plan.md`, and `validation.md` must
 
 **Exit check:** Every in-scope workflow is usable in the browser, refusal messages are visible without persisting refused changes, and accepted data and balances survive refresh.
 
-## 5. Integrated verification
+## 5. Customer ledger — read-only history (R3, R7)
+**Dependencies:** Customer, udhaar, payment, and UI/persistence tasks are complete.
+
+**Contract:** [customer ledger spec](./features/04-customer-ledger/spec.md), [requirements](./features/04-customer-ledger/requirements.md), [plan](./features/04-customer-ledger/plan.md), and [validation](./features/04-customer-ledger/validation.md).
+
+1. Add `getLedger(phone)` to `logic.js` as a derived, non-mutating query over the customer's accepted udhaar and payments.
+2. Return one entry per accepted transaction with date, particulars (`Udhaar` or `Payment`), positive amount, and balance after the entry.
+3. Sort entries oldest-date-first. For matching dates, place udhaar before payments and preserve array order within each transaction type.
+4. Add a customer-row action in `ui.js` that opens that customer's ledger. Display only that customer's entries and a useful empty state when there are none.
+5. Do not create a second stored ledger or change existing transaction data. Keep ledger viewing read-only.
+6. Add ledger-specific tests after T8 without editing the protected T1–T8 tests; complete the manual and UI checks in the feature validation document.
+
+**Exit check:** Each selected customer's ledger contains all and only their accepted transactions, each row's running balance is correct, and the final balance equals `getBalance(phone)`.
+
+## 6. Integrated verification
 1. Run protected browser tests T1–T8 using `tests.html`; do not edit `test-tool.js`, `tests.html`, or the given tests in `tests.js`.
-2. Confirm the focused logic checks from steps 1–3 and all deferred UI integration checks from step 4 are complete.
+2. Run the new ledger tests after T8 and complete all deferred UI integration checks from step 4 and ledger checks from step 5.
 3. Verify the client-brief rules, required API, and script/file boundaries remain satisfied.
 4. Report exactly which checks ran and any failures. Stop for review; do not start an additional task without user direction.
 
 ## Ordering and scope
-Customer management provides the identity and limit required by both transaction features. Udhaar establishes balance calculation, which payment management uses. UI and persistence integration follows the business logic and uses the stable API and `getData()` contract. Do not add features beyond [mission.md](./mission.md) and [client-brief.md](../client-brief.md) without agreement.
+Customer management provides the identity and limit required by both transaction features. Udhaar establishes balance calculation, which payment management uses. UI and persistence integration follows the business logic. Customer ledger comes last because it reads the completed customer and transaction data and adds no separate stored state. Do not add features beyond [mission.md](./mission.md) and [client-brief.md](../client-brief.md) without agreement.

@@ -7,6 +7,7 @@
 - If requirements or a consequential implementation decision are unclear, ask the user instead of inventing a rule or behavior.
 - If an agreed requirement changes, update the relevant feature documents and `specs/roadmap.md` before changing application code.
 - Do not modify files under `specs/features/` unless the current task requires it; never edit the protected test harness or given tests.
+- The customer ledger is documented as a read-only derived view. Do not implement it unless the current task explicitly requests implementation.
 
 ## Tech rules
 - Use only browser HTML, CSS, and JavaScript. Do not install dependencies or introduce a build step.
@@ -16,12 +17,13 @@
 - Keep the required API and return shapes below. The feature documents and `specs/tech.md` are the reference.
 - Do not change `test-tool.js`, `tests.html`, or the given T1–T8 tests in `tests.js`.
 
-## Function names in logic.js (the tests use these names)
+## Required logic.js API
 - `createKhata(savedData)` returns an object with the functions below. `savedData` is optional.
 - `addCustomer({ name, phone, limit })`
 - `addUdhaar(phone, amount, date)` (date uses `YYYY-MM-DD`, e.g. `"2026-12-09"`)
 - `addPayment(phone, amount, date)` (same date format)
 - `getBalance(phone)` returns a number
+- `getLedger(phone)` returns the derived ledger entries defined in `specs/tech.md`
 - `getData()` returns the data to save
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
