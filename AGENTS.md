@@ -1,31 +1,33 @@
 # AGENTS.md: rules for AI in this project
 
 ## How we work
-- Read `specs/mission.md`, `specs/tech.md`, `specs/roadmap.md`, and the relevant feature documents before any work.
-- Do not write app code until the relevant feature's spec, plan, requirements, and validation documents are filled in.
-- Do one task at a time. Stop after each task so I can check it.
-- If a rule is missing or unclear, ask me. Do not guess.
-- When a rule changes, update the relevant feature documents and `specs/roadmap.md` before the code.
+- Before starting, read `client-brief.md`, `specs/mission.md`, `specs/tech.md`, `specs/roadmap.md`, and the relevant feature documents.
+- Do not write application code until the feature's `spec.md`, `requirements.md`, `plan.md`, and `validation.md` are complete and consistent with the client brief.
+- Work on one focused task at a time. Validate it and stop for the user's review before starting another task.
+- If requirements or a consequential implementation decision are unclear, ask the user instead of inventing a rule or behavior.
+- If an agreed requirement changes, update the relevant feature documents and `specs/roadmap.md` before changing application code.
+- Do not modify files under `specs/features/` unless the current task requires it; never edit the protected test harness or given tests.
 
 ## Tech rules
-- Use only HTML, CSS and JavaScript. Do not install anything. No build step.
-- index.html: the page. Create ui.js for the buttons and for saving data with localStorage.
-- logic.js: the rules only. It must not touch the page or localStorage.
-- Load the files with normal script tags, not type="module".
-- Do not change test-tool.js, tests.html or the given tests T1 to T8 in tests.js.
+- Use only browser HTML, CSS, and JavaScript. Do not install dependencies or introduce a build step.
+- `index.html` is the page. Use `ui.js` for UI interactions and `localStorage` persistence.
+- `logic.js` contains business rules only; it must not access the page or `localStorage`.
+- Load scripts with regular script tags, not `type="module"`, and load `logic.js` before code that uses it.
+- Keep the required API and return shapes below. The feature documents and `specs/tech.md` are the reference.
+- Do not change `test-tool.js`, `tests.html`, or the given T1–T8 tests in `tests.js`.
 
 ## Function names in logic.js (the tests use these names)
 - `createKhata(savedData)` returns an object with the functions below. `savedData` is optional.
 - `addCustomer({ name, phone, limit })`
-- `addUdhaar(phone, amount, date)` (date looks like "2026-12-09")
-- `addPayment(phone, amount, date)`
+- `addUdhaar(phone, amount, date)` (date uses `YYYY-MM-DD`, e.g. `"2026-12-09"`)
+- `addPayment(phone, amount, date)` (same date format)
 - `getBalance(phone)` returns a number
 - `getData()` returns the data to save
 - The three "add" functions return `{ ok: true }` or `{ ok: false, error: "clear message" }`
 
-## My rules (add 3 to 5 of your own)
-Write rules about HOW AI should work, not new features.
-- Make one focused change at a time and do not add features outside the agreed requirements.
-- Use the existing project patterns and avoid installing tools or dependencies.
-- Validate each change using the relevant validation steps and report any failures clearly.
-- Keep the documentation and implementation consistent when requirements change.
+## Agent working rules
+These rules govern how AI agents work; they do not add product features.
+- Keep changes focused on the agreed task and avoid unrelated refactors or features.
+- Follow existing project patterns and prefer the smallest implementation that satisfies the documented requirements.
+- Run the relevant validation steps after a change; report what ran and any failures accurately.
+- Keep documentation, tests, and implementation consistent. Never hide a failed check or silently change its expected behavior.
