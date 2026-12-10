@@ -1,8 +1,493 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Mini Khata</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Mini Khata</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #172b26;
+      background: #f4f7f5;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(ellipse at 82% 0, rgba(197, 226, 211, 0.55), transparent 34rem),
+        #f4f7f5;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page-header {
+      border-bottom: 1px solid #e3ebe6;
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .header-inner,
+    main {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      min-height: 82px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #176b51;
+      color: white;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.06em;
+    }
+
+    .brand-copy p,
+    .brand-copy h1 {
+      margin: 0;
+    }
+
+    .brand-copy p,
+    .eyebrow,
+    .form-kicker {
+      color: #62766d;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .brand-copy h1 {
+      margin-top: 3px;
+      font-size: 19px;
+      letter-spacing: -0.04em;
+    }
+
+    .storage-label {
+      margin-left: auto;
+      padding: 8px 11px;
+      border: 1px solid #dfe9e2;
+      border-radius: 999px;
+      color: #456457;
+      background: #f5faf6;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    main {
+      padding: 43px 0 52px;
+    }
+
+    .intro {
+      max-width: 720px;
+      margin-bottom: 27px;
+    }
+
+    .eyebrow {
+      margin: 0 0 9px;
+      color: #176b51;
+    }
+
+    .intro h2 {
+      max-width: 650px;
+      margin: 0;
+      font-size: clamp(29px, 4vw, 43px);
+      line-height: 1.12;
+      letter-spacing: -0.055em;
+    }
+
+    .intro-copy {
+      margin: 12px 0 0;
+      color: #66776f;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .feedback {
+      margin: 0 0 18px;
+      padding: 12px 15px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .feedback[hidden] {
+      display: none;
+    }
+
+    .feedback.success {
+      border-color: #b9ddc9;
+      color: #195b3d;
+      background: #eaf6ee;
+    }
+
+    .feedback.error {
+      border-color: #edc6bc;
+      color: #8a3325;
+      background: #fff0ec;
+    }
+
+    .forms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+      margin-bottom: 17px;
+    }
+
+    .card {
+      border: 1px solid #e1e9e4;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 7px 24px rgba(34, 64, 49, 0.045);
+    }
+
+    .form-card {
+      padding: 21px;
+    }
+
+    .form-kicker {
+      margin: 0 0 7px;
+      color: #87988f;
+      font-size: 9px;
+    }
+
+    .form-card h3 {
+      margin: 0 0 17px;
+      font-size: 18px;
+      letter-spacing: -0.035em;
+    }
+
+    .field {
+      display: block;
+      margin-bottom: 13px;
+      color: #40564c;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      min-height: 41px;
+      margin-top: 6px;
+      padding: 9px 10px;
+      border: 1px solid #dce5df;
+      border-radius: 8px;
+      outline: none;
+      color: #172b26;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 400;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: #438d70;
+      box-shadow: 0 0 0 3px rgba(67, 141, 112, 0.13);
+    }
+
+    .field input:disabled,
+    .field select:disabled {
+      color: #829087;
+      background: #f4f6f4;
+    }
+
+    .primary-button {
+      width: 100%;
+      min-height: 42px;
+      margin-top: 2px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: #176b51;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 120ms ease, transform 120ms ease;
+    }
+
+    .primary-button:hover:not(:disabled) {
+      background: #10583f;
+      transform: translateY(-1px);
+    }
+
+    .primary-button:focus-visible {
+      outline: 3px solid #8cc8aa;
+      outline-offset: 2px;
+    }
+
+    .primary-button:disabled {
+      background: #9daea5;
+      cursor: not-allowed;
+    }
+
+    .ledger-card {
+      overflow: hidden;
+    }
+
+    .ledger-heading {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 15px;
+      padding: 21px 23px 17px;
+    }
+
+    .ledger-heading h2 {
+      margin: 0;
+      font-size: 19px;
+      letter-spacing: -0.04em;
+    }
+
+    .ledger-heading p {
+      margin: 5px 0 0;
+      color: #73827a;
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: 1px solid #edf1ee;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th,
+    td {
+      padding: 13px 23px;
+      white-space: nowrap;
+    }
+
+    th {
+      color: #7b8b82;
+      background: #fafcfb;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    td {
+      border-top: 1px solid #edf1ee;
+      color: #4a5e54;
+      font-size: 13px;
+    }
+
+    td.customer-name {
+      color: #1d342a;
+      font-weight: 700;
+    }
+
+    td.balance {
+      color: #176b51;
+      font-weight: 750;
+    }
+
+    td.empty-state {
+      padding: 26px 23px;
+      color: #7b8b82;
+      text-align: center;
+    }
+
+    .page-footer {
+      padding: 17px 3px 0;
+      color: #7d8b83;
+      font-size: 11px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 850px) {
+      .forms-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .customer-card {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 570px) {
+      .header-inner,
+      main {
+        width: min(1120px, calc(100% - 28px));
+      }
+
+      .header-inner {
+        min-height: 72px;
+      }
+
+      .storage-label {
+        max-width: 122px;
+        padding: 7px 9px;
+        font-size: 10px;
+        text-align: center;
+      }
+
+      main {
+        padding-top: 31px;
+      }
+
+      .forms-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .customer-card {
+        grid-column: auto;
+      }
+
+      .form-card {
+        padding: 18px;
+      }
+
+      .ledger-heading {
+        padding: 18px;
+      }
+
+      th,
+      td {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+    }
+  </style>
+</head>
 <body>
-  <h1>Mini Khata</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <header class="page-header">
+    <div class="header-inner">
+      <div class="brand-mark" aria-hidden="true">MK</div>
+      <div class="brand-copy">
+        <p>Shop credit ledger</p>
+        <h1>Mini Khata</h1>
+      </div>
+      <span class="storage-label">Saved in this browser</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">A clearer way to keep khata</p>
+      <h2 id="page-title">Know what each customer owes.</h2>
+      <p class="intro-copy">Add customers, record udhaar and payments, and keep every balance in one simple ledger.</p>
+    </section>
+
+    <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+
+    <section class="forms-grid" aria-label="Khata actions">
+      <article class="card form-card customer-card">
+        <p class="form-kicker">01 / Customer</p>
+        <h3>Add a customer</h3>
+        <form id="customer-form">
+          <label class="field" for="customer-name">
+            Customer name
+            <input id="customer-name" name="name" type="text" autocomplete="name" required>
+          </label>
+          <label class="field" for="customer-phone">
+            Phone number
+            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" required>
+          </label>
+          <label class="field" for="customer-limit">
+            Udhaar limit (Rs.)
+            <input id="customer-limit" name="limit" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+          <button class="primary-button" type="submit">Add customer</button>
+        </form>
+      </article>
+
+      <article class="card form-card">
+        <p class="form-kicker">02 / Credit</p>
+        <h3>Record udhaar</h3>
+        <form id="udhaar-form">
+          <label class="field" for="udhaar-customer">
+            Customer
+            <select id="udhaar-customer" name="phone" required></select>
+          </label>
+          <label class="field" for="udhaar-amount">
+            Amount (Rs.)
+            <input id="udhaar-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+          <label class="field" for="udhaar-date">
+            Date
+            <input id="udhaar-date" name="date" type="date" required>
+          </label>
+          <button class="primary-button" type="submit">Add udhaar</button>
+        </form>
+      </article>
+
+      <article class="card form-card">
+        <p class="form-kicker">03 / Payment</p>
+        <h3>Receive a payment</h3>
+        <form id="payment-form">
+          <label class="field" for="payment-customer">
+            Customer
+            <select id="payment-customer" name="phone" required></select>
+          </label>
+          <label class="field" for="payment-amount">
+            Amount (Rs.)
+            <input id="payment-amount" name="amount" type="number" min="1" step="1" inputmode="numeric" required>
+          </label>
+          <label class="field" for="payment-date">
+            Date
+            <input id="payment-date" name="date" type="date" required>
+          </label>
+          <button class="primary-button" type="submit">Record payment</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="card ledger-card" aria-labelledby="ledger-title">
+      <div class="ledger-heading">
+        <div>
+          <h2 id="ledger-title">Customer balances</h2>
+          <p>Each balance is calculated from udhaar minus payments.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Phone</th>
+              <th scope="col">Limit</th>
+              <th scope="col">Balance</th>
+            </tr>
+          </thead>
+          <tbody id="customer-list"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">Your khata is saved locally in this browser. It is not sent to an online service.</footer>
+  </main>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>
